@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.array;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -24,7 +23,6 @@ import io.appform.jsonrules.expressions.preoperation.PreOperation;
 import io.appform.jsonrules.utils.ComparisonUtils;
 import io.appform.jsonrules.utils.JsonUtils;
 import lombok.*;
-
 import java.util.Set;
 
 /**
@@ -34,30 +32,24 @@ import java.util.Set;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class NotInExpression extends CollectionJsonPathBasedExpression {
+
     public NotInExpression() {
         super(ExpressionType.not_in);
         setDefaultResult(true);
     }
 
     @Builder
-    public NotInExpression(String path,
-                           @Singular Set<Object> values,
-                           boolean extractValues,
-                           String valuesPath,
-                           Boolean defaultResult,
-                           PreOperation<?> preoperation) {
-        super(ExpressionType.not_in, path, JsonUtils.convertToJsonNode(values), extractValues, valuesPath,
-                ComparisonUtils.getDefaultResult(defaultResult, true), preoperation);
+    public NotInExpression(String path, @Singular Set<Object> values, boolean extractValues, String valuesPath, Boolean defaultResult, PreOperation<?> preoperation) {
+        super(ExpressionType.not_in, path, JsonUtils.convertToJsonNode(values), extractValues, valuesPath, ComparisonUtils.getDefaultResult(defaultResult, true), preoperation);
     }
 
     @Override
     protected boolean evaluate(JsonNode evaluatedNode, Set<Object> values) {
-        return (ComparisonUtils.isNodeMissingOrNull(evaluatedNode)
-                || values.stream().allMatch(value -> ComparisonUtils.compare(evaluatedNode, value) != 0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.preoperation.array;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -37,10 +35,6 @@ public class SizeOperation extends PreOperation<Number> {
 
     @Override
     public Number compute(ExpressionEvaluationContext context) {
-        JsonNode node = context.getNode();
-        if (node.isArray()) {
-            return ((ArrayNode) node).size();
-        }
-        throw new IllegalArgumentException("Size operation is not supported");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

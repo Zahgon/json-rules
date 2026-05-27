@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.numeric;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -27,7 +26,6 @@ import io.appform.jsonrules.utils.ComparisonUtils;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-
 import static io.appform.jsonrules.utils.ComparisonUtils.mapper;
 
 /**
@@ -37,15 +35,16 @@ import static io.appform.jsonrules.utils.ComparisonUtils.mapper;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public abstract class NumericJsonPathBasedExpression extends JsonPathBasedExpression {
+
     private Object value;
+
     private boolean extractValueFromPath;
 
     protected NumericJsonPathBasedExpression(ExpressionType type) {
         super(type);
     }
 
-    protected NumericJsonPathBasedExpression(ExpressionType type, String path, Object value,
-            boolean extractValueFromPath, boolean defaultResult, PreOperation<?> preoperation) {
+    protected NumericJsonPathBasedExpression(ExpressionType type, String path, Object value, boolean extractValueFromPath, boolean defaultResult, PreOperation<?> preoperation) {
         super(type, path, defaultResult, preoperation);
         this.value = value;
         this.extractValueFromPath = extractValueFromPath;
@@ -53,37 +52,7 @@ public abstract class NumericJsonPathBasedExpression extends JsonPathBasedExpres
 
     @Override
     protected final boolean evaluate(ExpressionEvaluationContext context, String path, JsonNode evaluatedNode) {
-        if (null == evaluatedNode || !evaluatedNode.isNumber()) {
-            return false;
-        }
-
-        Number numericalValue;
-        if (extractValueFromPath) {
-            JsonNode jsonNode = mapper.valueToTree(JsonPath.using(ComparisonUtils.SUPPRESS_EXCEPTION_CONFIG)
-                    .parse(context.getNode().toString()).read(String.valueOf(value)));
-            if (jsonNode == null) {
-                return false;
-            }
-            if (jsonNode.isIntegralNumber()) {
-                numericalValue = jsonNode.asLong();
-            } else if (jsonNode.isFloatingPointNumber()) {
-                numericalValue = jsonNode.asDouble();
-            } else {
-                // If node @value path is missing or not a number, exception
-                // would be thrown.
-                return false;
-            }
-        } else {
-            numericalValue = (Number) value;
-        }
-
-        int comparisonResult = 0;
-        if (evaluatedNode.isIntegralNumber()) {
-            comparisonResult = Long.compare(evaluatedNode.asLong(), numericalValue.longValue());
-        } else if (evaluatedNode.isFloatingPointNumber()) {
-            comparisonResult = Double.compare(evaluatedNode.asDouble(), numericalValue.doubleValue());
-        }
-        return evaluate(context, comparisonResult);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract boolean evaluate(ExpressionEvaluationContext context, int comparisonResult);

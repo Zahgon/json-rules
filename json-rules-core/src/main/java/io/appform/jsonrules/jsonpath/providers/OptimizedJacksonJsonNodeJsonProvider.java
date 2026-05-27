@@ -6,12 +6,12 @@ import com.google.common.annotations.VisibleForTesting;
 import com.jayway.jsonpath.Option;
 import com.jayway.jsonpath.spi.json.JacksonJsonNodeJsonProvider;
 import lombok.Getter;
-
 import java.util.Set;
 
 // Doesn't work with JsonPath expressions that use UDFs/filter expressions since it expects the
 // result of expression evaluation to always be a JsonNode.
 public class OptimizedJacksonJsonNodeJsonProvider extends JacksonJsonNodeJsonProvider {
+
     @Getter
     private boolean shouldReturnPathAsList;
 
@@ -21,32 +21,12 @@ public class OptimizedJacksonJsonNodeJsonProvider extends JacksonJsonNodeJsonPro
 
     @Override
     public void setArrayIndex(Object array, int index, Object newValue) {
-        if (!isArray(array)) {
-            throw new UnsupportedOperationException();
-        } else {
-            ArrayNode arrayNode = toJsonArray(array);
-            if (index == arrayNode.size()){
-                arrayNode.add(createJsonElement(newValue));
-            }else {
-                arrayNode.set(index, createJsonElement(newValue));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     JsonNode createJsonElement(Object o) {
-        if (o != null) {
-            // jlolling: avoid creating a cloned node: bug #211
-            if (o instanceof JsonNode) {
-                return (JsonNode) o;
-            } else {
-                // [PATCHED]
-                // Convert the object to a JsonNode only if Option.AS_PATH_LIST is set
-                return shouldReturnPathAsList ? objectMapper.valueToTree(o) : null;
-            }
-        } else {
-            return null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private ArrayNode toJsonArray(Object o) {

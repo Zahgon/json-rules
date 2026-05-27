@@ -10,16 +10,10 @@ import lombok.experimental.UtilityClass;
 public class JsonPathUtils {
 
     public static <T> T read(final JsonNode node, final String path) {
-        return JsonPath
-                .using(JsonRulesConfiguration.getConfiguration())
-                .parse(node)
-                .read(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T read(final Configuration configuration, final JsonNode node, final String path) {
-        return JsonPath
-                .using(configuration)
-                .parse(node)
-                .read(path);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

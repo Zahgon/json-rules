@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.array;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -24,7 +23,6 @@ import io.appform.jsonrules.expressions.preoperation.PreOperation;
 import io.appform.jsonrules.utils.ComparisonUtils;
 import io.appform.jsonrules.utils.JsonUtils;
 import lombok.*;
-
 import java.util.Set;
 
 /**
@@ -40,23 +38,17 @@ public class InExpression extends CollectionJsonPathBasedExpression {
     }
 
     @Builder
-    public InExpression(String path,
-                        @Singular Set<Object> values,
-                        boolean extractValues,
-                        String valuesPath,
-                        boolean defaultResult,
-                        PreOperation<?> preoperation) {
+    public InExpression(String path, @Singular Set<Object> values, boolean extractValues, String valuesPath, boolean defaultResult, PreOperation<?> preoperation) {
         super(ExpressionType.in, path, JsonUtils.convertToJsonNode(values), extractValues, valuesPath, defaultResult, preoperation);
     }
 
     @Override
     protected boolean evaluate(JsonNode evaluatedNode, Set<Object> values) {
-        return !ComparisonUtils.isNodeMissingOrNull(evaluatedNode)
-                && values.stream().anyMatch(value -> ComparisonUtils.compare(evaluatedNode, value) == 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

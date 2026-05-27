@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.string;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -28,6 +27,7 @@ import lombok.Builder;
  * Check is string is empty or null
  */
 public class EmptyExpression extends StringJsonPathBasedExpression {
+
     public EmptyExpression() {
         super(ExpressionType.empty);
     }
@@ -39,11 +39,11 @@ public class EmptyExpression extends StringJsonPathBasedExpression {
 
     @Override
     protected boolean evaluate(String data, String value, boolean ignoreCase) {
-        return Strings.isNullOrEmpty(data);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

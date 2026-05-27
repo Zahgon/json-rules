@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.preoperation.numeric;
 
 import io.appform.jsonrules.expressions.preoperation.PreOperationType;
@@ -28,23 +26,22 @@ import lombok.ToString;
 @ToString(callSuper = true)
 public class SubtractOperation extends NumericPreOperation {
 
-	public SubtractOperation() {
-		super(PreOperationType.subtract);
-	}
-	
-	@Builder
-	public SubtractOperation(Number operand) {
-		super(PreOperationType.subtract, operand);
-	}
+    public SubtractOperation() {
+        super(PreOperationType.subtract);
+    }
 
-	@Override
-	public long compute(long leftOperand, long rightOperand) {
-		return Long.sum(leftOperand, (-1 * rightOperand));
-	}
+    @Builder
+    public SubtractOperation(Number operand) {
+        super(PreOperationType.subtract, operand);
+    }
 
-	@Override
-	public double compute(double leftOperand, double rightOperand) {
-		return Double.sum(leftOperand, (-1 * rightOperand));
-	}
+    @Override
+    public long compute(long leftOperand, long rightOperand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public double compute(double leftOperand, double rightOperand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

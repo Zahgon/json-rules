@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.string;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -40,24 +38,17 @@ public class StartsWithExpression extends StringJsonPathBasedExpression {
     }
 
     @Builder
-    public StartsWithExpression(String path, String value, boolean ignoreCase, boolean extractValueFromPath,
-            Boolean defaultResult, PreOperation<?> preoperation) {
+    public StartsWithExpression(String path, String value, boolean ignoreCase, boolean extractValueFromPath, Boolean defaultResult, PreOperation<?> preoperation) {
         super(ExpressionType.starts_with, path, value, ignoreCase, extractValueFromPath, defaultResult, preoperation);
     }
 
     @Override
     protected boolean evaluate(String leftValue, String rightValue, boolean ignoreCase) {
-        if (!Strings.isNullOrEmpty(leftValue) && !Strings.isNullOrEmpty(rightValue)) {
-            if (ignoreCase) {
-                return leftValue.toLowerCase().startsWith(rightValue.toLowerCase());
-            }
-            return leftValue.startsWith(rightValue);
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

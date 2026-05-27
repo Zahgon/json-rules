@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.array;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -30,7 +28,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Singular;
 import lombok.ToString;
-
 import java.util.Set;
 
 /**
@@ -40,21 +37,18 @@ import java.util.Set;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public abstract class CollectionJsonPathBasedExpression extends JsonPathBasedExpression {
+
     private Set<Object> values;
+
     private boolean extractValues;
+
     private String valuesPath;
 
     protected CollectionJsonPathBasedExpression(ExpressionType type) {
         super(type);
     }
 
-    protected CollectionJsonPathBasedExpression(ExpressionType type,
-                                                String path,
-                                                @Singular Set<Object> values,
-                                                boolean extractValues,
-                                                String valuesPath,
-                                                boolean defaultResult,
-                                                PreOperation<?> preoperation) {
+    protected CollectionJsonPathBasedExpression(ExpressionType type, String path, @Singular Set<Object> values, boolean extractValues, String valuesPath, boolean defaultResult, PreOperation<?> preoperation) {
         super(type, path, defaultResult, preoperation);
         this.values = values;
         this.extractValues = extractValues;
@@ -62,28 +56,13 @@ public abstract class CollectionJsonPathBasedExpression extends JsonPathBasedExp
     }
 
     public void setValues(final Set<Object> values) {
-        this.values = JsonUtils.convertToJsonNode(values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected final boolean evaluate(ExpressionEvaluationContext context, String path, JsonNode evaluatedNode) {
-        if (extractValues) {
-            JsonNode jsonNode = JsonPath.using(ComparisonUtils.SUPPRESS_EXCEPTION_CONFIG)
-                    .parse(context.getNode())
-                    .read(String.valueOf(valuesPath));
-            if (jsonNode == null || !jsonNode.isArray()) {
-                return false;
-            }
-            Set<Object> pathValues = JsonUtils.convertToSet((ArrayNode) jsonNode);
-            return evaluate(evaluatedNode, pathValues);
-        }
-
-        if (null == values || values.isEmpty()) {
-            return false;
-        }
-        return evaluate(evaluatedNode, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract boolean evaluate(JsonNode evaluatedNode, Set<Object> values);
-
 }

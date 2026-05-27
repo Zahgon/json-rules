@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.numeric;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -32,9 +30,13 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class BetweenExpression extends JsonPathBasedExpression {
+
     private Number lowerBound;
+
     private Number upperBound;
+
     private boolean includeLowerBound;
+
     private boolean includeUpperBound;
 
     public BetweenExpression() {
@@ -42,13 +44,7 @@ public class BetweenExpression extends JsonPathBasedExpression {
     }
 
     @Builder
-    public BetweenExpression(String path,
-                             Number lowerbound,
-                             Number upperBound,
-                             boolean includeLowerBound,
-                             boolean includeUpperBound,
-                             boolean defaultResult,
-                             PreOperation<?> preoperation) {
+    public BetweenExpression(String path, Number lowerbound, Number upperBound, boolean includeLowerBound, boolean includeUpperBound, boolean defaultResult, PreOperation<?> preoperation) {
         super(ExpressionType.between, path, defaultResult, preoperation);
         this.lowerBound = lowerbound;
         this.upperBound = upperBound;
@@ -58,26 +54,11 @@ public class BetweenExpression extends JsonPathBasedExpression {
 
     @Override
     protected boolean evaluate(ExpressionEvaluationContext context, String path, JsonNode evaluatedNode) {
-        if (null == evaluatedNode || !evaluatedNode.isNumber()) {
-            return false;
-        }
-        boolean finalResult = false;
-        if (evaluatedNode.isIntegralNumber()) {
-            finalResult = includeLowerBound ? evaluatedNode.asLong() >= lowerBound.longValue()
-                    : evaluatedNode.asLong() > lowerBound.longValue();
-            finalResult &= includeUpperBound ? evaluatedNode.asLong() <= upperBound.longValue()
-                    : evaluatedNode.asLong() < upperBound.longValue();
-        } else if (evaluatedNode.isFloatingPointNumber()) {
-            finalResult = includeLowerBound ? evaluatedNode.doubleValue() >= lowerBound.doubleValue()
-                    : evaluatedNode.doubleValue() > lowerBound.doubleValue();
-            finalResult &= includeUpperBound ? evaluatedNode.doubleValue() <= upperBound.doubleValue()
-                    : evaluatedNode.doubleValue() < upperBound.doubleValue();
-        }
-        return finalResult;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

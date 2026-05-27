@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.numeric;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -28,27 +27,26 @@ import lombok.Builder;
  * Created by santanu on 15/9/16.
  */
 public class LessThanEqualsExpression extends NumericJsonPathBasedExpression {
+
     public LessThanEqualsExpression() {
         super(ExpressionType.less_than_equals);
     }
 
     @Builder
-    public LessThanEqualsExpression(String path, Object value, boolean extractValueFromPath, boolean defaultResult,
-            PreOperation<?> preoperation) {
+    public LessThanEqualsExpression(String path, Object value, boolean extractValueFromPath, boolean defaultResult, PreOperation<?> preoperation) {
         super(ExpressionType.less_than_equals, path, value, extractValueFromPath, defaultResult, preoperation);
     }
 
-    public LessThanEqualsExpression(String path, Object value, boolean extractValueFromPath,
-            PreOperation<?> preoperation) {
-        this(path, value, extractValueFromPath, false, preoperation);   
+    public LessThanEqualsExpression(String path, Object value, boolean extractValueFromPath, PreOperation<?> preoperation) {
+        this(path, value, extractValueFromPath, false, preoperation);
     }
 
     protected boolean evaluate(ExpressionEvaluationContext context, int comparisonResult) {
-        return comparisonResult <= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.composite;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -23,7 +22,6 @@ import io.appform.jsonrules.ExpressionEvaluationContext;
 import io.appform.jsonrules.ExpressionType;
 import io.appform.jsonrules.ExpressionVisitor;
 import lombok.*;
-
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -34,6 +32,7 @@ import java.util.function.Predicate;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class NotExpression extends CompositeExpression {
+
     public NotExpression() {
         super(ExpressionType.not);
     }
@@ -45,13 +44,11 @@ public class NotExpression extends CompositeExpression {
 
     @Override
     protected boolean evaluate(ExpressionEvaluationContext context, List<Expression> children) {
-        return children.stream()
-                .map(expression -> expression.evaluate(context))
-                .noneMatch(Predicate.isEqual(true));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

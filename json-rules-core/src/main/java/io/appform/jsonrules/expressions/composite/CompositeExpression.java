@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.composite;
 
 import io.appform.jsonrules.Expression;
@@ -23,7 +22,6 @@ import io.appform.jsonrules.ExpressionType;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-
 import java.util.List;
 
 /**
@@ -33,6 +31,7 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public abstract class CompositeExpression extends Expression {
+
     private List<Expression> children;
 
     protected CompositeExpression(ExpressionType type) {
@@ -46,8 +45,7 @@ public abstract class CompositeExpression extends Expression {
 
     @Override
     public final boolean evaluate(ExpressionEvaluationContext context) {
-        return null != children
-                && evaluate(context, children);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract boolean evaluate(ExpressionEvaluationContext context, List<Expression> children);

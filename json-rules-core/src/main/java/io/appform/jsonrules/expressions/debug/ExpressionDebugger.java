@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.debug;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -40,7 +38,6 @@ import io.appform.jsonrules.utils.JsonUtils;
 import lombok.Builder;
 import lombok.Data;
 import lombok.val;
-
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -49,289 +46,135 @@ import java.util.stream.Collectors;
 @Data
 @Builder
 public class ExpressionDebugger implements ExpressionVisitor<FailureDetail> {
-    private static final FailureDetail DEFAULT_SUCCESS_RESPONSE = FailureDetail.builder()
-            .failed(false)
-            .build();
+
+    private static final FailureDetail DEFAULT_SUCCESS_RESPONSE = FailureDetail.builder().failed(false).build();
+
     private final Expression expression;
+
     private final JsonNode node;
 
     public FailureDetail debug() {
-        return expression.accept(this, node);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(AndExpression expression, JsonNode node) {
-        final List<FailureDetail> details = evaluteChildren(expression.getChildren(), node);
-        if (details.isEmpty()) {
-            return DEFAULT_SUCCESS_RESPONSE;
-        }
-        return generateDetails(expression.getType(), details);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(OrExpression expression, JsonNode node) {
-        final List<FailureDetail> details = evaluteChildren(expression.getChildren(), node);
-        if (details.size() < expression.getChildren()
-                .size()) {
-            return DEFAULT_SUCCESS_RESPONSE;
-        }
-        return generateDetails(expression.getType(), details);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(NotExpression expression, JsonNode node) {
-        final List<FailureDetail> details = evaluteChildren(expression.getChildren(), node);
-        if (details.size() == expression.getChildren()
-                .size()) {
-            return DEFAULT_SUCCESS_RESPONSE;
-        }
-        return generateDetails(expression.getType(), details);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(ExistsExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Path [%s] doesn't exist", expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(NotExistsExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Path [%s] exists", expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(GreaterThanExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is not greater than [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(GreaterThanEqualsExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is less than [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(LessThanExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is not less than [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(LessThanEqualsExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is greater than [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(EqualsExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is not equals to [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(NotEqualsExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is equal to [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(EmptyExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value at path [%s] is not empty", expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(NotEmptyExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value at path [%s] is empty", expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(StartsWithExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] doesn't start with [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(EndsWithExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] doesn't end with [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(MatchesExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] doesn't match with [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getValue()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(InExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is not allowed", JsonUtils.convertToString(value), expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(NotInExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is blocked", JsonUtils.convertToString(value), expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(ContainsAnyExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("None of the values at path [%s] are allowed", expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(ContainsAllExpression expression, JsonNode node) {
-        final val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Not all of the expected values at path [%s] are present", expression.getPath()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public FailureDetail visit(BetweenExpression expression, JsonNode node) {
-        val value = fetchValue(node, expression.getPath());
-        return generateDetails(expression.getType(),
-                expression.getPath(),
-                value,
-                expression.evaluate(node),
-                String.format("Value of [%s] at path [%s] is not between [%s] & [%s]",
-                        JsonUtils.convertToString(value),
-                        expression.getPath(),
-                        expression.getLowerBound(),
-                        expression.getUpperBound()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<FailureDetail> evaluteChildren(List<Expression> expressions, JsonNode node) {
-        return expressions.stream()
-                .map(e -> e.accept(this, node))
-                .filter(FailureDetail::isFailed)
-                .collect(Collectors.toList());
+        return expressions.stream().map(e -> e.accept(this, node)).filter(FailureDetail::isFailed).collect(Collectors.toList());
     }
 
     private FailureDetail generateDetails(final ExpressionType type, final List<FailureDetail> details) {
-        return FailureDetail.builder()
-                .expressionType(type)
-                .failed(true)
-                .reason(details.stream()
-                        .map(FailureDetail::getReason)
-                        .flatMap(Collection::stream)
-                        .collect(Collectors.toList()))
-                .build();
+        return FailureDetail.builder().expressionType(type).failed(true).reason(details.stream().map(FailureDetail::getReason).flatMap(Collection::stream).collect(Collectors.toList())).build();
     }
 
-    private FailureDetail generateDetails(final ExpressionType type,
-            final String expressionPath,
-            final Object value,
-            final boolean result,
-            final String reason) {
+    private FailureDetail generateDetails(final ExpressionType type, final String expressionPath, final Object value, final boolean result, final String reason) {
         if (result) {
             return DEFAULT_SUCCESS_RESPONSE;
         }
-        return FailureDetail.builder()
-                .expressionType(type)
-                .path(expressionPath)
-                .value(value)
-                .failed(true)
-                .reason(Collections.singletonList(reason))
-                .build();
+        return FailureDetail.builder().expressionType(type).path(expressionPath).value(value).failed(true).reason(Collections.singletonList(reason)).build();
     }
 
     private Object fetchValue(JsonNode jsonNode, String path) {
@@ -344,5 +187,4 @@ public class ExpressionDebugger implements ExpressionVisitor<FailureDetail> {
         }
         return null;
     }
-
 }

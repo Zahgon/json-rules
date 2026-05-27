@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
@@ -39,7 +38,6 @@ import io.appform.jsonrules.expressions.string.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-
 import java.util.Collections;
 import java.util.Map;
 
@@ -50,35 +48,9 @@ import java.util.Map;
 @EqualsAndHashCode
 @ToString
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
-@JsonSubTypes({
-        @JsonSubTypes.Type(name = "equals", value = EqualsExpression.class),
-        @JsonSubTypes.Type(name = "not_equals", value = NotEqualsExpression.class),
-
-        @JsonSubTypes.Type(name = "greater_than", value = GreaterThanExpression.class),
-        @JsonSubTypes.Type(name = "greater_than_equals", value = GreaterThanEqualsExpression.class),
-        @JsonSubTypes.Type(name = "less_than", value = LessThanExpression.class),
-        @JsonSubTypes.Type(name = "less_than_equals", value = LessThanEqualsExpression.class),
-        @JsonSubTypes.Type(name = "between", value = BetweenExpression.class),
-
-        @JsonSubTypes.Type(name = "and", value = AndExpression.class),
-        @JsonSubTypes.Type(name = "or", value = OrExpression.class),
-        @JsonSubTypes.Type(name = "not", value = NotExpression.class),
-
-        @JsonSubTypes.Type(name = "exists", value = ExistsExpression.class),
-        @JsonSubTypes.Type(name = "not_exists", value = NotExistsExpression.class),
-
-        @JsonSubTypes.Type(name = "empty", value = EmptyExpression.class),
-        @JsonSubTypes.Type(name = "not_empty", value = NotEmptyExpression.class),
-        @JsonSubTypes.Type(name = "starts_with", value = StartsWithExpression.class),
-        @JsonSubTypes.Type(name = "ends_with", value = EndsWithExpression.class),
-        @JsonSubTypes.Type(name = "matches", value = MatchesExpression.class),
-
-        @JsonSubTypes.Type(name = "in", value = InExpression.class),
-        @JsonSubTypes.Type(name = "not_in", value = NotInExpression.class),
-        @JsonSubTypes.Type(name = "contains_any", value = ContainsAnyExpression.class),
-        @JsonSubTypes.Type(name = "contains_all", value = ContainsAllExpression.class),
-})
+@JsonSubTypes({ @JsonSubTypes.Type(name = "equals", value = EqualsExpression.class), @JsonSubTypes.Type(name = "not_equals", value = NotEqualsExpression.class), @JsonSubTypes.Type(name = "greater_than", value = GreaterThanExpression.class), @JsonSubTypes.Type(name = "greater_than_equals", value = GreaterThanEqualsExpression.class), @JsonSubTypes.Type(name = "less_than", value = LessThanExpression.class), @JsonSubTypes.Type(name = "less_than_equals", value = LessThanEqualsExpression.class), @JsonSubTypes.Type(name = "between", value = BetweenExpression.class), @JsonSubTypes.Type(name = "and", value = AndExpression.class), @JsonSubTypes.Type(name = "or", value = OrExpression.class), @JsonSubTypes.Type(name = "not", value = NotExpression.class), @JsonSubTypes.Type(name = "exists", value = ExistsExpression.class), @JsonSubTypes.Type(name = "not_exists", value = NotExistsExpression.class), @JsonSubTypes.Type(name = "empty", value = EmptyExpression.class), @JsonSubTypes.Type(name = "not_empty", value = NotEmptyExpression.class), @JsonSubTypes.Type(name = "starts_with", value = StartsWithExpression.class), @JsonSubTypes.Type(name = "ends_with", value = EndsWithExpression.class), @JsonSubTypes.Type(name = "matches", value = MatchesExpression.class), @JsonSubTypes.Type(name = "in", value = InExpression.class), @JsonSubTypes.Type(name = "not_in", value = NotInExpression.class), @JsonSubTypes.Type(name = "contains_any", value = ContainsAnyExpression.class), @JsonSubTypes.Type(name = "contains_all", value = ContainsAllExpression.class) })
 public abstract class Expression {
+
     private final ExpressionType type;
 
     protected Expression(ExpressionType type) {
@@ -86,26 +58,15 @@ public abstract class Expression {
     }
 
     public boolean evaluate(JsonNode node) {
-        return evaluate(node, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean evaluate(JsonNode node, Map<OptionKeys, Object> options) {
-        if (null == node) {
-            // Fail safe check, to replace null with missing node.
-            node = MissingNode.getInstance();
-        }
-        return evaluate(ExpressionEvaluationContext.builder()
-                .node(node)
-                .options(options)
-                .build());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FailureDetail debug(JsonNode node) {
-        return ExpressionDebugger.builder()
-                .expression(this)
-                .node(node)
-                .build()
-                .debug();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public abstract boolean evaluate(ExpressionEvaluationContext context);

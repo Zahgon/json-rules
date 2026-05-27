@@ -13,12 +13,10 @@
   See the License for the specific language governing permissions and
   limitations under the License.
  */
-
 package io.appform.jsonrules.utils;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import lombok.experimental.UtilityClass;
-
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -29,101 +27,43 @@ import java.util.Date;
 
 @UtilityClass
 public class PreOperationUtils {
+
     private static final String MONTH_OF_YEAR = "month_of_year";
+
     private static final String WEEK_OF_YEAR = "week_of_year";
+
     private static final String WEEK_OF_MONTH = "week_of_month";
+
     private static final String DAY_OF_YEAR = "day_of_year";
+
     private static final String DAY_OF_MONTH = "day_of_month";
+
     private static final String DAY_OF_WEEK = "day_of_week";
+
     private static final String HOUR_OF_DAY = "hour_of_day";
+
     private static final String MINUTE_OF_HOUR = "minute_of_hour";
+
     public static final String YEAR = "year";
 
     public static int getFromDateTime(OffsetDateTime dateTime, String field) {
-        switch (field) {
-        case MINUTE_OF_HOUR:
-            return dateTime.get(ChronoField.MINUTE_OF_HOUR);
-        case HOUR_OF_DAY:
-            return dateTime.get(ChronoField.HOUR_OF_DAY);
-        case DAY_OF_WEEK:
-            return dateTime.get(ChronoField.DAY_OF_WEEK);
-        case DAY_OF_MONTH:
-            return dateTime.get(ChronoField.DAY_OF_MONTH);
-        case DAY_OF_YEAR:
-            return dateTime.get(ChronoField.DAY_OF_YEAR);
-        case WEEK_OF_MONTH:
-            return dateTime.get(ChronoField.ALIGNED_WEEK_OF_MONTH);
-        case WEEK_OF_YEAR:
-            return dateTime.get(ChronoField.ALIGNED_WEEK_OF_YEAR);
-        case MONTH_OF_YEAR:
-            return dateTime.get(ChronoField.MONTH_OF_YEAR);
-        case YEAR:
-            return dateTime.get(ChronoField.YEAR);
-        default:
-        }
-        throw new IllegalArgumentException("Operand does not represent a valid field");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static OffsetDateTime getDateTime(long epoch, String zoneOffSet) {
-        try {
-            Instant instant;
-            if (isEpochInMillis(epoch)) {
-                instant = Instant.ofEpochMilli(epoch);
-            } else {
-                instant = Instant.ofEpochSecond(epoch);
-            }
-            if (zoneOffSet != null && !zoneOffSet.trim()
-                    .isEmpty()) {
-                return instant.atOffset(ZoneOffset.of(zoneOffSet));
-            }
-            return instant.atOffset(ZoneOffset.UTC);
-        } catch (Exception e) {
-            return throwInvalidDate();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static OffsetDateTime getDateTime(String dateTimeStr, String zoneOffSet, String pattern) {
-        try {
-            Instant instant;
-            if(pattern != null) {
-                SimpleDateFormat df = new SimpleDateFormat(pattern);
-                Date date = df.parse(dateTimeStr);
-                long epoch = date.getTime();
-                instant = Instant.ofEpochMilli(epoch);
-            }
-            else {
-                instant = Instant.parse(dateTimeStr);
-            }
-            if (zoneOffSet != null && !zoneOffSet.trim()
-                    .isEmpty()) {
-                return instant.atOffset(ZoneOffset.of(zoneOffSet));
-            }
-            return instant.atOffset(ZoneOffset.UTC);
-        } catch (Exception e) {
-            throwInvalidDate();
-        }
-        throw new IllegalStateException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LocalDateTime getLocalDateTime(long epoch, String timeZone) {
-        try {
-            long epochSecond = Long.divideUnsigned(epoch, 1000);
-            long nanoOfSecond = Long.remainderUnsigned(epoch, 1000) * 1_000_000;
-            final ZoneOffset zoneOffSet = (timeZone == null) ? ZoneOffset.UTC : ZoneOffset.of(timeZone);
-            return LocalDateTime.ofEpochSecond(epochSecond, (int) nanoOfSecond, zoneOffSet);
-        } catch (Exception e) {
-            throwInvalidDate();
-        }
-        throw new IllegalStateException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isNumericRepresentation(JsonNode evaluatedNode) {
-        try {
-            Double.parseDouble(evaluatedNode.asText());
-        } catch (NumberFormatException exception) {
-            return false;
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static OffsetDateTime throwInvalidDate() {
@@ -133,8 +73,6 @@ public class PreOperationUtils {
     private static boolean isEpochInMillis(long epoch) {
         // Safe check to know if epoch is in milli seconds for all dates between 1973 to
         // 5138
-        return String.valueOf(epoch)
-                .length() >= 12;
+        return String.valueOf(epoch).length() >= 12;
     }
-
 }

@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.preoperation.numeric;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -33,40 +31,28 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public abstract class NumericPreOperation extends PreOperation<Number> {
-	private Number operand;
-	
-	public NumericPreOperation(PreOperationType type) {
-		super(type);
-	}
-	
-	public NumericPreOperation(PreOperationType type, Number operand) {
-		this(type);
-		this.operand = operand;
-	}
 
-	public Number compute(JsonNode evaluatedNode) {
-		if (evaluatedNode.isNumber()) {
-			if (evaluatedNode.isIntegralNumber()) {
-				return compute(evaluatedNode.asLong(), operand.longValue());
-			} else {
-				return compute(evaluatedNode.asDouble(), operand.doubleValue());
-			}
-        } else if (PreOperationUtils.isNumericRepresentation(evaluatedNode)) {
-            // For extending pre-operation to numbers represented as text.
-            return compute(Double.parseDouble(evaluatedNode.asText()), operand.doubleValue());
-        } else {
-            throw new IllegalArgumentException("Non numeric operations are not supported");
-        }
-	}
+    private Number operand;
 
-	@Override
-	public Number compute(ExpressionEvaluationContext context) {
-		JsonNode node = context.getNode();
-		return compute(node);
-	}
+    public NumericPreOperation(PreOperationType type) {
+        super(type);
+    }
 
-	public abstract long compute(long leftOperand, long rightOperand);
-	
-	public abstract double compute(double leftOperand, double rightOperand);
+    public NumericPreOperation(PreOperationType type, Number operand) {
+        this(type);
+        this.operand = operand;
+    }
 
+    public Number compute(JsonNode evaluatedNode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Number compute(ExpressionEvaluationContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public abstract long compute(long leftOperand, long rightOperand);
+
+    public abstract double compute(double leftOperand, double rightOperand);
 }

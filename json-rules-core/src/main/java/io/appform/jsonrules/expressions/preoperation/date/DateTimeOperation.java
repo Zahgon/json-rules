@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.preoperation.date;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -24,7 +22,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-
 import java.time.OffsetDateTime;
 
 @Data
@@ -32,26 +29,21 @@ import java.time.OffsetDateTime;
 @ToString(callSuper = true)
 public class DateTimeOperation extends CalendarOperation {
 
-	protected DateTimeOperation() {
-		super(PreOperationType.date_time);
-	}
-	public DateTimeOperation(String operand, String zoneOffSet) {
-		super(PreOperationType.date_time, operand, zoneOffSet, null);
-	}
+    protected DateTimeOperation() {
+        super(PreOperationType.date_time);
+    }
 
-	@Builder
-	public DateTimeOperation(String operand, String zoneOffSet, String pattern) {
-		super(PreOperationType.date_time, operand, zoneOffSet, pattern);
-	}
+    public DateTimeOperation(String operand, String zoneOffSet) {
+        super(PreOperationType.date_time, operand, zoneOffSet, null);
+    }
 
-	@Override
-	public Number compute(JsonNode evaluatedNode, String operand, String zoneOffset, String pattern) {
-		try {
-			final OffsetDateTime dateTime = PreOperationUtils.getDateTime(evaluatedNode.asText(), zoneOffset, pattern);
-			return PreOperationUtils.getFromDateTime(dateTime, operand);
-		} catch (Exception e) {
-			throw new IllegalArgumentException("Operand doesnot represent a valid date");
-		}
-	}
+    @Builder
+    public DateTimeOperation(String operand, String zoneOffSet, String pattern) {
+        super(PreOperationType.date_time, operand, zoneOffSet, pattern);
+    }
 
+    @Override
+    public Number compute(JsonNode evaluatedNode, String operand, String zoneOffset, String pattern) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

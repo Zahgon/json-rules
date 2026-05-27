@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.preoperation.date;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -24,7 +22,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-
 import java.time.OffsetDateTime;
 
 @Data
@@ -32,24 +29,22 @@ import java.time.OffsetDateTime;
 @ToString(callSuper = true)
 public class EpochOperation extends CalendarOperation {
 
-	public EpochOperation() {
-		super(PreOperationType.epoch);
-	}
-	
-	@Builder
-	public EpochOperation(String operand, String zoneOffSet) {
-		super(PreOperationType.epoch, operand, zoneOffSet, null);
-	}
-	@Builder
-	public EpochOperation(String operand, String zoneOffSet, String pattern) {
-		super(PreOperationType.epoch, operand, zoneOffSet, pattern);
-	}
-	@Override
-	protected Number compute(JsonNode evaluatedNode, String operand, String zoneOffSet, String pattern) {
-		/**
-		 * Patten cant be used with epoch
-		 */
-		final OffsetDateTime dateTime = PreOperationUtils.getDateTime(evaluatedNode.asLong(), zoneOffSet);
-		return PreOperationUtils.getFromDateTime(dateTime, operand);
-	}
+    public EpochOperation() {
+        super(PreOperationType.epoch);
+    }
+
+    @Builder
+    public EpochOperation(String operand, String zoneOffSet) {
+        super(PreOperationType.epoch, operand, zoneOffSet, null);
+    }
+
+    @Builder
+    public EpochOperation(String operand, String zoneOffSet, String pattern) {
+        super(PreOperationType.epoch, operand, zoneOffSet, pattern);
+    }
+
+    @Override
+    protected Number compute(JsonNode evaluatedNode, String operand, String zoneOffSet, String pattern) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

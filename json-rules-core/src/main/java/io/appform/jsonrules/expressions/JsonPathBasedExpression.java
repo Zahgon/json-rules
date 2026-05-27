@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -29,9 +28,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import lombok.val;
-
 import java.util.Objects;
-
 import static io.appform.jsonrules.utils.ComparisonUtils.mapper;
 
 /**
@@ -41,16 +38,18 @@ import static io.appform.jsonrules.utils.ComparisonUtils.mapper;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public abstract class JsonPathBasedExpression extends Expression {
+
     private String path;
+
     private PreOperation<?> preoperation;
+
     private boolean defaultResult;
 
     protected JsonPathBasedExpression(ExpressionType type) {
         super(type);
     }
 
-    protected JsonPathBasedExpression(ExpressionType type, String path, boolean defaultResult,
-            PreOperation<?> preoperation) {
+    protected JsonPathBasedExpression(ExpressionType type, String path, boolean defaultResult, PreOperation<?> preoperation) {
         this(type);
         this.path = path;
         this.preoperation = preoperation;
@@ -59,38 +58,14 @@ public abstract class JsonPathBasedExpression extends Expression {
 
     @Override
     public final boolean evaluate(ExpressionEvaluationContext context) {
-        JsonNode nodeAtPath = null;
-        try {
-            Object value = JsonPathUtils.read(context.getNode(), path);
-            if (value instanceof JsonNode) {
-                nodeAtPath = (JsonNode) value;
-            } else {
-                // convert value to a json node
-                // this might happen because of the usage of UDFs supported by json path library used
-                // See more here: https://github.com/json-path/JsonPath?tab=readme-ov-file#functions
-                nodeAtPath = mapper.valueToTree(value);
-            }
-            // If nodeAtPath is null, then we use MissingNode instead
-            nodeAtPath = nodeAtPath == null ? MissingNode.getInstance() : nodeAtPath;
-        } catch (PathNotFoundException exception) {
-            // Using default result when the 'path' doesn't exist
-            return defaultResult;
-        }
-
-        JsonNode evaluatedNode = applyPreoperation(context, nodeAtPath);
-        return evaluate(context, path, evaluatedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JsonNode applyPreoperation(ExpressionEvaluationContext globalContext, JsonNode nodeAtPath) {
         if (null == preoperation) {
             return nodeAtPath;
         }
-
-        val newContext = ExpressionEvaluationContext.builder()
-                .node(nodeAtPath)
-                .options(globalContext.getOptions())
-                .build();
-
+        val newContext = ExpressionEvaluationContext.builder().node(nodeAtPath).options(globalContext.getOptions()).build();
         val computedValue = preoperation.compute(newContext);
         return mapper.valueToTree(computedValue);
     }

@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.array;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -24,7 +22,6 @@ import io.appform.jsonrules.ExpressionVisitor;
 import io.appform.jsonrules.expressions.preoperation.PreOperation;
 import io.appform.jsonrules.utils.JsonUtils;
 import lombok.*;
-
 import java.util.Set;
 
 /**
@@ -40,26 +37,18 @@ public class ContainsAllExpression extends CollectionJsonPathBasedExpression {
     }
 
     @Builder
-    public ContainsAllExpression(String path,
-                                 @Singular Set<Object> values,
-                                 boolean extractValues,
-                                 String valuesPath,
-                                 boolean defaultResult,
-                                 PreOperation<?> preoperation) {
+    public ContainsAllExpression(String path, @Singular Set<Object> values, boolean extractValues, String valuesPath, boolean defaultResult, PreOperation<?> preoperation) {
         // No pre-operations supported on this expression.
         super(ExpressionType.contains_all, path, JsonUtils.convertToJsonNode(values), extractValues, valuesPath, defaultResult, null);
     }
 
     @Override
     protected boolean evaluate(JsonNode evaluatedNode, Set<Object> values) {
-        if (!evaluatedNode.isArray()) {
-            return false;
-        }
-        return JsonUtils.checkAllMatch((ArrayNode) evaluatedNode, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

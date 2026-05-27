@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.preoperation.date;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -32,38 +30,36 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public abstract class CalendarOperation extends PreOperation<Number> {
-	private String operand;
-	private String zoneOffSet;
-	private String pattern;
 
-	protected CalendarOperation(PreOperationType type) {
-		super(type);
-	}
-	
-	protected CalendarOperation(PreOperationType type, String operand, String zoneOffSet) {
-		this(type);
-		this.operand = operand;
-		this.zoneOffSet = zoneOffSet;
-	}
-	protected CalendarOperation(PreOperationType type, String operand, String zoneOffSet, String pattern) {
-		this(type, operand, zoneOffSet);
-		this.pattern = pattern;
-	}
+    private String operand;
 
-	public Number compute(JsonNode evaluatedNode) {
-		if (operand != null && (evaluatedNode.isNumber() || evaluatedNode.isTextual())) {
-			return compute(evaluatedNode, operand, zoneOffSet, pattern);
-		}
-		else {
-			throw new IllegalArgumentException("Operands do not represent valid values");
-		}
-	}
+    private String zoneOffSet;
 
-	@Override
-	public Number compute(ExpressionEvaluationContext context) {
-		JsonNode node = context.getNode();
-		return compute(node);
-	}
-	protected abstract Number compute(JsonNode evaluatedNode, String operand, String zoneOffSet, String pattern);
+    private String pattern;
 
+    protected CalendarOperation(PreOperationType type) {
+        super(type);
+    }
+
+    protected CalendarOperation(PreOperationType type, String operand, String zoneOffSet) {
+        this(type);
+        this.operand = operand;
+        this.zoneOffSet = zoneOffSet;
+    }
+
+    protected CalendarOperation(PreOperationType type, String operand, String zoneOffSet, String pattern) {
+        this(type, operand, zoneOffSet);
+        this.pattern = pattern;
+    }
+
+    public Number compute(JsonNode evaluatedNode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Number compute(ExpressionEvaluationContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected abstract Number compute(JsonNode evaluatedNode, String operand, String zoneOffSet, String pattern);
 }

@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.meta;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -30,6 +29,7 @@ import lombok.Builder;
  * Check if a field does not exist
  */
 public class NotExistsExpression extends JsonPathBasedExpression {
+
     public NotExistsExpression() {
         super(ExpressionType.not_exists);
         setDefaultResult(true);
@@ -42,11 +42,11 @@ public class NotExistsExpression extends JsonPathBasedExpression {
 
     @Override
     protected boolean evaluate(ExpressionEvaluationContext context, String path, JsonNode evaluatedNode) {
-        return ComparisonUtils.isNodeMissingOrNull(evaluatedNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

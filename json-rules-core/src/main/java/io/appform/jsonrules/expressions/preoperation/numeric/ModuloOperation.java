@@ -12,9 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
  */
-
 package io.appform.jsonrules.expressions.preoperation.numeric;
 
 import io.appform.jsonrules.expressions.preoperation.PreOperationType;
@@ -27,32 +25,23 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class ModuloOperation extends NumericPreOperation {
-	
-	public ModuloOperation() {
-		super(PreOperationType.modulo);
-	}
-	
-	@Builder
-	public ModuloOperation(Number operand) {
-		super(PreOperationType.modulo, operand);
-	}
 
-	@Override
-	public long compute(long leftOperand, long rightOperand) {
-		if (rightOperand == 0) {
-			throw new IllegalArgumentException("Division by zero not allowed");
-		}
-		return Long.remainderUnsigned(leftOperand, rightOperand);
-	}
+    public ModuloOperation() {
+        super(PreOperationType.modulo);
+    }
 
-	@Override
-	public double compute(double leftOperand, double rightOperand) {
-		if (Double.isInfinite(leftOperand) || Double.isInfinite(rightOperand)) {
-			throw new IllegalArgumentException("Atleast one of the operands is infinite");
-		} else if (rightOperand == 0) {
-			throw new IllegalArgumentException("Division by zero not allowed");
-		}
-		return (leftOperand % rightOperand);
-	}
-	
+    @Builder
+    public ModuloOperation(Number operand) {
+        super(PreOperationType.modulo, operand);
+    }
+
+    @Override
+    public long compute(long leftOperand, long rightOperand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public double compute(double leftOperand, double rightOperand) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -14,7 +14,6 @@
  * limitations under the License.
  *
  */
-
 package io.appform.jsonrules.expressions.equality;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -36,7 +35,9 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 public class NotEqualsExpression extends JsonPathBasedExpression {
+
     private Object value;
+
     private boolean extractValueFromPath;
 
     public NotEqualsExpression() {
@@ -45,8 +46,7 @@ public class NotEqualsExpression extends JsonPathBasedExpression {
     }
 
     @Builder
-    public NotEqualsExpression(String path, Object value, boolean extractValueFromPath, Boolean defaultResult,
-            PreOperation<?> preoperation) {
+    public NotEqualsExpression(String path, Object value, boolean extractValueFromPath, Boolean defaultResult, PreOperation<?> preoperation) {
         super(ExpressionType.not_equals, path, ComparisonUtils.getDefaultResult(defaultResult, true), preoperation);
         this.value = value;
         this.extractValueFromPath = extractValueFromPath;
@@ -54,15 +54,11 @@ public class NotEqualsExpression extends JsonPathBasedExpression {
 
     @Override
     protected boolean evaluate(ExpressionEvaluationContext context, String path, JsonNode evaluatedNode) {
-        if (extractValueFromPath) {
-            return ComparisonUtils.compareForNotEquals(context, evaluatedNode, value);
-        }
-        return value == null || ComparisonUtils.isNodeMissingOrNull(evaluatedNode)
-                || ComparisonUtils.compare(evaluatedNode, value) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T accept(ExpressionVisitor<T> visitor, JsonNode jsonNode) {
-        return visitor.visit(this, jsonNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
